@@ -1,0 +1,567 @@
+/* --- RESET & FONT --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Karla', sans-serif; /* Font principale Little Lemon */
+}
+
+h1, h2 {
+    font-family: 'Markazi Text', serif; /* Font per i titoli */
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 15%;
+    background-color: #FFFFFF;
+}
+
+.navbar img {
+    height: 40px;
+}
+
+/*.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    align-items: center;
+}*/
+
+.navbar a {
+    text-decoration: none;
+    color: #333333;
+    font-weight: 800;
+    font-size: 18px;
+    transition: color 0.3s;
+}
+
+.navbar a:hover {
+    color: #495E57;
+}
+
+.login-icon{
+    width: 30px;
+}
+
+.nav-links {
+  list-style: none;
+  gap: 25px;
+  align-items: center;
+  display: flex; /* Desktop: flex */
+}
+
+.hamburger {
+  display: none; /* Desktop: hidden */
+}
+
+/* Mobile / Tablet */
+@media (max-width: 768px) {
+  .navbar {
+    position: relative; /* important for absolute child */
+  }
+
+  .hamburger {
+    display: block;
+    font-size: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .nav-links {
+    display: none; /* hide by default */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    z-index: 1000;
+  }
+
+  .nav-links.active {
+    display: flex; /* show when menuOpen is true */
+  }
+}
+
+
+/* --- HERO / CALL TO ACTION --- */
+.hero-section {
+    background-color: #495E57;
+    display: flex;
+    justify-content: space-between;
+    padding: 40px 15%;
+    color: #EDEFEE;
+    position: relative;
+}
+
+.hero-content {
+    align-self: center;
+    max-width: 400px;
+}
+
+.hero-content h1 {
+    color: #F4CE14;
+    font-size: 64px;
+    margin-bottom: -10px;
+}
+
+.hero-content h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    line-height: 1.4;
+}
+
+.hero-content button, .specials-head button {
+    background-color: #F4CE14;
+    color: #333;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 16px;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.hero-image img {
+    width: 350px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: -80px; /* Effetto "pop-out" tipico del design */
+}
+
+/* --- SPECIALS GRID --- */
+.specials {
+    padding: 100px 15% 100px;
+}
+
+.specials-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.specials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.dish-card {
+    background-color: #EDEFEE;
+    border-radius: 16px 16px 0 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.dish-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.dish-card h3 {
+    padding: 20px 20px 5px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.dish-card h3 span {
+    color: #EE9972;
+}
+
+.dish-card p {
+    padding: 0 20px;
+    color: #495E57;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.order-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px 30px;
+  color: #495E57;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.order-button .icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* --- TESTIMONIALS --- */
+.testimonials {
+    background-color: #495E57;
+    padding: 60px 15%;
+    text-align: center;
+}
+
+.user-info{
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.testimonials h2{
+    color: #EDEFEE;
+    font-size: 30px;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.testimonial-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.testimonial-card img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* --- CHICAGO (Mario & Adrian) --- */
+.chicago-section {
+    display: flex;
+    padding: 70px 15%;
+    justify-content: space-between;
+    gap: 50px;
+    align-items: center;
+}
+
+.chicago-content{
+    max-width: 400px;
+}
+
+.chicago-content h1{
+    color: #F4CE14;
+    font-size: 60px;
+}
+
+.chicago-content p{
+    font-size: 18px;
+    margin: 35px 0 20px;
+    line-height: 1.4;
+}
+
+.chicago-images {
+    position: relative;
+    width: 400px;
+    height: 400px;
+}
+
+.img-front, .img-back {
+    width: 280px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 16px;
+    position: absolute;
+}
+
+.img-back { top: 0; right: 0; }
+.img-front { top: 50px; left: -50px; z-index: 1; border: 2px solid white; }
+
+/* --- BOOKING FORM --- */
+.booking-container {
+    padding: 40px;
+    margin: 60px auto;
+    max-width: 600px;
+    border-radius: 50px;
+}
+
+.booking-container label {
+    display: block;
+    width: 100%;
+}
+
+.booking-container h1{
+    padding-bottom: 30px;
+    text-align: center;
+}
+
+#form {
+    display: grid;
+    gap: 20px;
+}
+
+#form button:disabled{
+    background-color: #EDEFEE;
+}
+
+#form button{
+    background-color: #F4CE14;
+    color: #333;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 16px;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+input, select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* --- FOOTER --- */
+.footer {
+  border-top: 2px solid #495E57;
+  padding: 50px 15%;
+  background-color: #f9f9f9;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-logo img {
+  width: 60px;
+}
+
+.footer-section h3 {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section li {
+  margin-bottom: 6px;
+}
+
+.footer-section a {
+  text-decoration: none;
+  color: #333;
+}
+
+.footer-section a:hover {
+  color: #495E57;
+}
+
+.footer-bottom {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 14px;
+  color: #495E57;
+}
+
+
+
+/*Tablet*/
+
+@media (max-width: 1024px) {
+
+  .navbar {
+    padding: 20px 8%;
+  }
+
+  .hero-section {
+    padding: 40px 8%;
+  }
+
+  .specials,
+  .testimonials,
+  .chicago-section,
+  .footer {
+    padding-left: 8%;
+    padding-right: 8%;
+  }
+
+  .specials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .chicago-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .chicago-images {
+    margin-top: 30px;
+  }
+}
+
+
+
+
+/*Mobile*/
+
+@media (max-width: 768px) {
+
+  /* ---------- NAVBAR ---------- */
+  .navbar {
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .navbar a {
+    font-size: 16px;
+  }
+
+
+  /* ---------- HERO SECTION ---------- */
+  .hero-section {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-content h1 {
+    font-size: 42px;
+  }
+
+  .hero-content h2 {
+    font-size: 24px;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+  }
+
+  .hero-content button {
+    width: 100%;
+  }
+
+  .hero-image img {
+    width: 100%;
+    height: auto;
+    margin-top: 25px;
+    margin-bottom: 0;
+  }
+
+
+  /* ---------- SPECIALS ---------- */
+  .specials {
+    padding: 60px 20px;
+  }
+
+  .specials-head {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .specials-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials {
+    padding: 60px 20px;
+  }
+
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  /* ---------- CHICAGO SECTION ---------- */
+  .chicago-section {
+    flex-direction: column;
+    padding: 60px 20px;
+    text-align: center;
+  }
+
+  .chicago-content {
+    max-width: 100%;
+  }
+
+  .chicago-images {
+    width: 100%;
+    height: auto;
+    position: static;
+    margin-top: 30px;
+  }
+
+  .img-front,
+  .img-back {
+    position: static;
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+  }
+
+
+  /* ---------- BOOKING FORM ---------- */
+  .booking-container {
+    margin: 40px 20px;
+    padding: 25px;
+    border-radius: 20px;
+  }
+
+  #form {
+    width: 100%;
+  }
+
+  #form button {
+    width: 100%;
+  }
+
+
+  /* ---------- FOOTER ---------- */
+  .footer {
+    padding: 40px 20px;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-section {
+    margin-bottom: 20px;
+  }
+}
